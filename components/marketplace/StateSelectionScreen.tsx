@@ -24,6 +24,7 @@ import { useOperatingStatesQuery } from "@/lib/mobile-api";
 import { HookYellowPattern } from "./HookYellowPattern";
 import { MarketplaceSearch } from "./MarketplaceSearch";
 import { ScallopedEdge } from "./ScallopedEdge";
+import { EmptyState } from "@/components/shared/EmptyState";
 
 export function StateSelectionScreen() {
   const insets = useSafeAreaInsets();
@@ -187,11 +188,8 @@ export function StateSelectionScreen() {
               <SkeletonRows count={7} label="Loading states" />
             </View>
           ) : (
-            <View className="items-center py-24">
-              <Text className="font-bold text-black">No states found</Text>
-              <Text className="mt-1 text-sm text-[#777]">
-                Try another search.
-              </Text>
+            <View className="py-12">
+              <EmptyState art="noResults" title="No states found" body="Try another search." />
             </View>
           )
         }

@@ -10,6 +10,7 @@ import { HookLoader } from "@/components/shared/HookLoader";
 import { toast } from "@/components/shared/toast";
 import { useCreditConfigQuery, useReferralsQuery } from "@/lib/mobile-api";
 import { screenPadding } from "@/constants/design-tokens";
+import { EmptyState } from "@/components/shared/EmptyState";
 
 function naira(minor: number) {
   return `₦${Math.round(Number(minor || 0) / 100).toLocaleString("en-NG")}`;
@@ -132,12 +133,8 @@ export default function ReferralsScreen() {
             <View className="mt-7">
               <Text className="mb-3 text-[15px] font-semibold text-black">Referral history</Text>
               {!rows.length ? (
-                <View style={{ alignItems: "center", borderRadius: 22, backgroundColor: "white", padding: 24, gap: 12 }}>
-                  <Ionicons name="people-outline" size={30} color="#777" />
-                  <Text className="mt-3 text-base font-bold text-black">No referrals yet</Text>
-                  <Text className="mt-1 text-center text-sm leading-5 text-[#666]">
-                    Share your code and your first reward will show up here.
-                  </Text>
+                <View style={{ borderRadius: 22, backgroundColor: "white" }}>
+                  <EmptyState art="referrals" title="No referrals yet" body="Share your code and your first reward will show up here." />
                 </View>
               ) : (
                 <View className="overflow-hidden rounded-[10px] bg-white px-2.5">

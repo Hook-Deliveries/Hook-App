@@ -43,6 +43,7 @@ import { HookYellowPattern } from "./HookYellowPattern";
 import { MarketplaceCompactHeader } from "./MarketplaceCompactHeader";
 import { MarketplaceSearch } from "./MarketplaceSearch";
 import { ProductLayoutToggle, type ProductLayout } from "./ProductLayoutToggle";
+import { EmptyState } from "@/components/shared/EmptyState";
 
 const FIGMA_MARKET_ART = require("../../assets/images/figma/category-market-art.png");
 
@@ -455,14 +456,8 @@ export function CategoryStorefrontScreen() {
         )}
         ListEmptyComponent={
           !productsQuery.isLoading && !switching ? (
-            <View className="mt-16 items-center px-8">
-              <Ionicons name="bag-handle-outline" size={32} color="#999" />
-              <Text className="mt-3 text-base font-bold text-black">
-                No products found
-              </Text>
-              <Text className="mt-1 text-center text-sm text-[#777]">
-                Try another market or search term.
-              </Text>
+            <View className="mt-8">
+              <EmptyState art="noResults" title="No products found" body="Try another market or search term." />
             </View>
           ) : undefined
         }

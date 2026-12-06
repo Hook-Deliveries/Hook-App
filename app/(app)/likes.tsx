@@ -14,6 +14,7 @@ import {
   useCustomerSessionQuery,
   useLikedProductsQuery,
 } from "@/lib/mobile-api";
+import { EmptyState } from "@/components/shared/EmptyState";
 
 export default function LikesScreen() {
   const insets = useSafeAreaInsets();
@@ -86,22 +87,13 @@ export default function LikesScreen() {
           </Reveal>
         )}
         ListEmptyComponent={
-          <View className="items-center px-8 py-24">
-            <View className="h-16 w-16 items-center justify-center rounded-full bg-white">
-              <Ionicons name="heart-outline" size={30} color="#aaa" />
-            </View>
-            <Text className="mt-4 text-lg font-black text-black">
-              Nothing saved yet
-            </Text>
-            <Text className="mt-2 text-center text-sm leading-5 text-[#777]">
-              Tap the heart on a product to save it here.
-            </Text>
-            <Pressable
-              onPress={() => router.replace("/(tabs)/discover" as never)}
-              className="mt-5 rounded-full bg-black px-5 py-3"
-            >
-              <Text className="font-black text-white">Discover products</Text>
-            </Pressable>
+          <View className="pt-16">
+            <EmptyState
+              art="saved"
+              title="Nothing saved yet"
+              body="Tap the heart on a product to save it here."
+              action={{ label: "Discover products", onPress: () => router.replace("/(tabs)/discover" as never) }}
+            />
           </View>
         }
       />

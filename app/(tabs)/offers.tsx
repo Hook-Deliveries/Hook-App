@@ -14,6 +14,7 @@ import { useLockedPricesQuery, useNegotiationsQuery, useProductQuery } from "@/l
 import type { LockedPrice } from "@/lib/negotiation-types";
 import { isNegotiationActive } from "@/lib/negotiations";
 import { primaryImageUrl } from "@/lib/product-media";
+import { EmptyState, type EmptyArt } from "@/components/shared/EmptyState";
 
 type OfferRow = {
   negotiationId: string;
@@ -308,19 +309,19 @@ function SegmentControl({
   );
 }
 
-const EMPTY: Record<Segment, { icon: keyof typeof Ionicons.glyphMap; title: string; body: string }> = {
+const EMPTY: Record<Segment, { art: EmptyArt; title: string; body: string }> = {
   active: {
-    icon: "pricetag",
+    art: "offers",
     title: "No offers in progress",
     body: "Open any product marked Negotiable and make an offer. It will show up here.",
   },
   locked: {
-    icon: "lock-closed",
+    art: "locked",
     title: "No locked prices",
     body: "When Hook accepts your offer, the price is locked for a while and you can buy at any quantity.",
   },
   past: {
-    icon: "time",
+    art: "past",
     title: "Nothing here yet",
     body: "Offers that ended or timed out will be kept here.",
   },
@@ -399,20 +400,12 @@ export default function OffersScreen() {
         >
           {empty ? (
             <View className="flex-1 items-center justify-center px-10 pb-20">
-              <View className="size-20 items-center justify-center rounded-[24px] bg-[#FFF3BF]">
-                <Ionicons name={EMPTY[segment].icon} size={32} color="#111" />
-              </View>
-              <Text className="mt-6 text-center text-[20px] font-black">{EMPTY[segment].title}</Text>
-              <Text className="mt-2 text-center text-sm leading-6 text-[#77777E]">{EMPTY[segment].body}</Text>
-              {segment !== "past" ? (
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() => router.push("/(tabs)/discover" as never)}
-                  className="mt-6 h-12 items-center justify-center rounded-full bg-hook px-6"
-                >
-                  <Text className="text-[14px] font-bold">Browse products</Text>
-                </Pressable>
-              ) : null}
+              <EmptyState
+                art={EMPTY[segment].art}
+                title={EMPTY[segment].title}
+                body={EMPTY[segment].body}
+                action={segment !== "past" ? { label: "Browse products", onPress: () => router.push("/(tabs)/discover" as never) } : undefined}
+              />
             </View>
           ) : segment === "active" ? (
             active.map((row, index) => (
