@@ -18,7 +18,6 @@ import {
   BottomActionBar,
   BottomActionButton,
 } from "@/components/shared/BottomActionBar";
-import { Button } from "@/components/ui/button";
 import { HookPageLoading } from "@/components/shared/HookPageLoading";
 import { HookBackButton } from "@/components/shared/HookBackButton";
 import { RemoteImage } from "@/components/shared/RemoteImage";
@@ -41,6 +40,7 @@ import { designTokens, centeredHeaderTextStyle } from "@/constants/design-tokens
 import { useCartAddAnimation } from './useCartAddAnimation';
 import { HOOK_TAB_BAR_BOTTOM_GAP, HOOK_TAB_BAR_HEIGHT } from "@/components/tab-bar/layout";
 import { primaryImageUrl } from "@/lib/product-media";
+import { EmptyState } from "@/components/shared/EmptyState";
 
 const cartMoney = (minor: number) =>
   `₦${(minor / 100).toLocaleString("en-NG", { maximumFractionDigits: 2 })}`;
@@ -681,35 +681,12 @@ function EmptyCart({ showBackButton }: { showBackButton: boolean }) {
         <Text style={centeredHeaderTextStyle}>Your cart</Text>
         <View className="h-11 w-11" />
       </View>
-      <View className="mx-4 mt-3 overflow-hidden rounded-[24px] bg-[#171717] p-5">
-        <View className="h-11 w-11 items-center justify-center rounded-[13px] bg-white/10">
-          <Ionicons name="bag-handle" size={22} color="#FFC809" />
-        </View>
-        <Text className="mt-5 text-[22px] font-black text-white">
-          Ready when you are
-        </Text>
-        <Text className="mt-2 text-[13px] leading-5 text-white/60">
-          Your selected products, quantities and current Hook prices will be
-          organized here.
-        </Text>
-      </View>
-      <View className="flex-1 items-center justify-center px-8 pb-20">
-        <View className="h-24 w-24 items-center justify-center rounded-[28px] bg-white">
-          <Ionicons name="cart-outline" size={42} color="#B0B0B3" />
-          <View className="absolute -right-1 -top-1 h-8 w-8 items-center justify-center rounded-full bg-hook">
-            <Ionicons name="add" size={18} color="#111" />
-          </View>
-        </View>
-        <Text className="mt-6 text-[22px] font-black text-black">
-          Your cart is empty
-        </Text>
-        <Text className="mt-2 text-center text-[14px] leading-5 text-[#77777B]">
-          Browse products from Hook Markets and add something you love.
-        </Text>
-        <Button
-          title="Discover products"
-          onPress={() => router.navigate("/(tabs)/discover" as never)}
-          className="mt-7 w-full"
+      <View className="flex-1 justify-center px-4 pb-20">
+        <EmptyState
+          art="cart"
+          title="Your cart is empty"
+          body="Browse products from Hook Markets and add something you love."
+          action={{ label: "Discover products", onPress: () => router.navigate("/(tabs)/discover" as never) }}
         />
       </View>
     </View>

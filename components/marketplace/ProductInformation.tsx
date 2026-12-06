@@ -31,7 +31,7 @@ function HookProtectionCard() {
           <Text style={styles.title}>Hook Protection</Text>
         </View>
         <View style={{ gap: 12 }}>
-          <Text style={styles.body}>•  Product sourced by Hook</Text>
+          <Text style={styles.body}>•  Vendor verified by Hook</Text>
           <Text style={styles.body}>•  Item checked before dispatch</Text>
           <Text style={styles.body}>•  Payment protected under Hook refund policy</Text>
         </View>

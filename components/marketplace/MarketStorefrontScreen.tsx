@@ -43,6 +43,7 @@ import { MarketplaceCompactHeader } from "./MarketplaceCompactHeader";
 import { MarketplaceSearch } from "./MarketplaceSearch";
 import { ProductLayoutToggle, type ProductLayout } from "./ProductLayoutToggle";
 import { ScallopedEdge } from "./ScallopedEdge";
+import { EmptyState } from "@/components/shared/EmptyState";
 
 const HERO_BODY = 168; // photo height below the status bar
 const HERO_OVERLAP = 24;
@@ -350,11 +351,12 @@ export function MarketStorefrontScreen() {
         )}
         ListEmptyComponent={
           !products.isLoading && !products.isPlaceholderData && !transitioning && !searching ? (
-            <View className="mt-20 items-center px-8">
-              <Text className="font-bold">{debouncedSearch ? `No results for "${debouncedSearch}"` : "No products found"}</Text>
-              <Text className="mt-1 text-center text-sm text-[#777]">
-                {debouncedSearch ? `Nothing in ${marketDisplayName} matches that. Check the spelling or try a shorter word.` : "Try another category."}
-              </Text>
+            <View className="mt-10">
+              <EmptyState
+                art="noResults"
+                title={debouncedSearch ? `No results for "${debouncedSearch}"` : "No products found"}
+                body={debouncedSearch ? `Nothing in ${marketDisplayName} matches that. Check the spelling or try a shorter word.` : "Try another category."}
+              />
             </View>
           ) : undefined
         }

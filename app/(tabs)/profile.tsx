@@ -3,7 +3,7 @@ import { centeredHeaderTextStyle } from "@/constants/design-tokens";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useRef, useState } from "react";
-import { Alert, Platform, Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
+import { Alert, Platform, Pressable, RefreshControl, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, {
   Extrapolation,
@@ -15,6 +15,7 @@ import Animated, {
 
 import { useAuthSheet } from "@/components/auth/AuthSheetProvider";
 import { ProfileAvatar, ProfileRow, ProfileSection } from "@/components/profile/ProfileComponents";
+import { SignedOutProfile } from "@/components/profile/SignedOutProfile";
 import { HookBackButton } from "@/components/shared/HookBackButton";
 import { HookConfirmSheet } from "@/components/shared/HookConfirmSheet";
 import { toast } from "@/components/shared/toast";
@@ -28,17 +29,6 @@ import { useCreditsQuery } from "@/lib/mobile-api";
 import { runPushDiagnostics, unregisterPushToken } from "@/lib/push";
 import { clearSession } from "@/lib/session";
 import { getHookTabBarContentInset } from "@/components/tab-bar/layout";
-
-const SIGNED_OUT_BENEFITS: {
-  icon: React.ComponentProps<typeof Ionicons>["name"];
-  title: string;
-  description: string;
-}[] = [
-  { icon: "cube-outline", title: "Track every order", description: "Follow each order from Market pickup to your door." },
-  { icon: "location-outline", title: "Saved addresses", description: "Check out faster with your delivery details ready." },
-  { icon: "heart-outline", title: "Products you love", description: "Keep the pieces you are still thinking about." },
-  { icon: "pricetags-outline", title: "Negotiate prices", description: "Agree a better price directly with Hook Markets." },
-];
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
@@ -90,39 +80,7 @@ export default function ProfileScreen() {
           <View className="h-11 w-11" />
         </View>
 
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: getHookTabBarContentInset(insets.bottom) }}
-        >
-          <View className="rounded-[22px] bg-white p-5">
-            <Text className="text-[20px] font-black text-black">Your Hook account</Text>
-            <Text className="mt-1.5 text-[13px] leading-5 text-[#77777B]">
-              Sign in to track orders, save addresses and negotiate prices.
-            </Text>
-
-            <View className="mt-5 gap-4">
-              {SIGNED_OUT_BENEFITS.map((benefit) => (
-                <View key={benefit.title} className="flex-row items-center gap-3">
-                  <View className="h-10 w-10 items-center justify-center rounded-full bg-[#F4F4F5]">
-                    <Ionicons name={benefit.icon} size={19} color="#111" />
-                  </View>
-                  <View className="flex-1">
-                    <Text className="text-[15px] font-black text-black">{benefit.title}</Text>
-                    <Text className="mt-0.5 text-[12px] leading-4 text-[#77777B]">{benefit.description}</Text>
-                  </View>
-                </View>
-              ))}
-            </View>
-
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => openAuth("/(tabs)/profile")}
-              className="mt-6 h-[52px] items-center justify-center rounded-full bg-hook active:opacity-90"
-            >
-              <Text className="font-black text-black">Sign in or create account</Text>
-            </Pressable>
-          </View>
-        </ScrollView>
+        <SignedOutProfile bottomInset={getHookTabBarContentInset(insets.bottom)} onSignIn={() => openAuth("/(tabs)/profile")} />
       </View>
     );
   }
@@ -251,8 +209,11 @@ export default function ProfileScreen() {
       <HookConfirmSheet
         visible={logoutOpen}
         title="Log out of Hook?"
-        message="You can sign back in anytime. This ends the current session on this device."
+        message="You can sign back in anytime. This only ends your session on this device."
         confirmLabel="Log out"
+        cancelLabel="Stay signed in"
+        icon="log-out-outline"
+        detail={session?.user.email}
         destructive
         busy={logoutBusy}
         onClose={() => { if (!logoutBusy) setLogoutOpen(false); }}

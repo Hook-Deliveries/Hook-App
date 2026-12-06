@@ -46,6 +46,7 @@ import {
   useDeliveryStatesQuery,
   useUpdateAddressMutation,
 } from "@/lib/mobile-api";
+import { EmptyState } from "@/components/shared/EmptyState";
 
 const inputClass = "h-[52px] rounded-full bg-[#F1F1F3] px-5 text-sm text-black";
 const textAreaClass = "min-h-[92px] rounded-[22px] bg-[#F1F1F3] px-5 py-3.5 text-sm text-black";
@@ -186,8 +187,11 @@ export default function AddressesScreen() {
   }
 
   function openEditWizard(address: AddressRecord) {
+    // A saved address holds the State's internal id; the wizard's State list is keyed by public id.
+    const savedState = stateRows.find((state) => state.publicId === address.stateId || state.code === address.stateCode || state.name === address.stateName);
     const existing = {
       ...address,
+      stateId: savedState?.publicId || address.stateId,
       localGovernmentAreaId: (address as unknown as { localGovernmentAreaId?: string }).localGovernmentAreaId || "",
     };
     openedWith.current = JSON.stringify(existing);
@@ -367,18 +371,12 @@ export default function AddressesScreen() {
                 Save where orders should arrive and choose a default address for faster checkout.
               </Text>
             </View>
-            <View className="items-center px-6 py-10">
-              <View className="h-16 w-16 items-center justify-center rounded-full bg-[#FFF4C7]">
-                <Ionicons name="location-outline" size={30} color="#111" />
-              </View>
-              <Text className="mt-4 text-lg font-black text-black">No delivery address yet</Text>
-              <Text className="mt-2 text-center text-sm leading-5 text-[#777]">
-                Add a recipient and delivery location. You can update it whenever you need to.
-              </Text>
-              <Pressable onPress={openNewWizard} className="mt-6 h-12 items-center justify-center rounded-full bg-hook px-6">
-                <Text className="font-black text-black">Add delivery address</Text>
-              </Pressable>
-            </View>
+            <EmptyState
+              art="address"
+              title="No delivery address yet"
+              body="Add a recipient and delivery location. You can update it whenever you need to."
+              action={{ label: "Add delivery address", onPress: openNewWizard }}
+            />
           </View>
         ) : null}
         {addresses.isError ? <View className="mt-10 items-center rounded-[22px] bg-white p-6"><Ionicons name="cloud-offline-outline" size={30} color="#777" /><Text className="mt-3 font-bold text-black">Addresses could not be refreshed</Text><Pressable onPress={() => void addresses.refetch()} className="mt-4 rounded-full bg-hook px-5 py-2.5"><Text className="font-bold text-black">Try again</Text></Pressable></View> : null}

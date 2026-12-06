@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import * as Device from 'expo-device';
+import { File } from 'expo-file-system';
 import { Platform } from 'react-native';
 
 import { API_BASE_URL, apiRequest } from '@/lib/api';
@@ -161,12 +162,16 @@ export function updateProfile(input: { firstName: string; lastName: string; phon
 export async function uploadProfileImage(asset: { uri: string; fileName?: string | null; mimeType?: string | null }) {
   const session = await getSession();
   if (!session?.accessToken) throw new Error('Sign in to update your profile photo.');
+  // Expo's fetch only accepts real file objects in a form, not React Native's old { uri, name, type } shape, which
+  // fails with "Unsupported FormDataPart implementation". A File reads the picked photo from disk and carries its name.
   const body = new FormData();
-  body.append('image', {
-    uri: asset.uri,
-    name: asset.fileName || `hook-profile-${Date.now()}.jpg`,
-    type: asset.mimeType || 'image/jpeg',
-  } as unknown as Blob);
+  if (Platform.OS === 'web') {
+    // In a browser the picked photo is a blob address, which the browser's own fetch can turn into a file.
+    const blob = await (await fetch(asset.uri)).blob();
+    body.append('image', blob, asset.fileName || `hook-profile-${Date.now()}.jpg`);
+  } else {
+    body.append('image', new File(asset.uri) as unknown as Blob);
+  }
   const response = await fetch(`${API_BASE_URL}/upload/image`, {
     method: 'POST',
     headers: { Accept: 'application/json', Authorization: `Bearer ${session.accessToken}` },

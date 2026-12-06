@@ -12,6 +12,7 @@ import { isCustomerSession } from "@/lib/session";
 import { useAuthSheet } from "@/components/auth/AuthSheetProvider";
 import { Button } from "@/components/ui/button";
 import { OrderCard } from "@/components/orders/OrderCard";
+import { EmptyState } from "@/components/shared/EmptyState";
 export default function OrdersScreen() {
   const insets = useSafeAreaInsets();
   const query = useOrdersQuery();
@@ -89,16 +90,12 @@ export default function OrdersScreen() {
                 Payments, sourcing, and delivery updates will stay together here.
               </Text>
             </View>
-            <View className="items-center px-6 py-10">
-              <View className="h-16 w-16 items-center justify-center rounded-full bg-[#FFF4C7]">
-                <Ionicons name="cube-outline" size={30} color="#111" />
-              </View>
-              <Text className="mt-4 text-lg font-black text-black">No orders yet</Text>
-              <Text className="mt-2 text-center text-sm leading-5 text-[#777]">
-                Explore products from Hook Markets and your first order will appear here.
-              </Text>
-              <Button title="Start discovering" onPress={() => router.push("/(tabs)/discover" as never)} className="mt-6" />
-            </View>
+            <EmptyState
+              art="orders"
+              title="No orders yet"
+              body="Explore products from Hook Markets and your first order will appear here."
+              action={{ label: "Start discovering", onPress: () => router.push("/(tabs)/discover" as never) }}
+            />
           </View>
         }
       />

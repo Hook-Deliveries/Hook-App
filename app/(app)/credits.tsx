@@ -9,6 +9,7 @@ import { HookPageHeader } from "@/components/shared/HookPageHeader";
 import { HookLoader } from "@/components/shared/HookLoader";
 import { useCreditsQuery } from "@/lib/mobile-api";
 import { screenPadding } from "@/constants/design-tokens";
+import { EmptyState } from "@/components/shared/EmptyState";
 
 const hookCoin = require("@/assets/images/rewards/hook-coin.png");
 
@@ -75,19 +76,13 @@ export default function CreditsScreen() {
             <Text style={{ color: "#111", textAlign: "center" }}>Couldn’t load your Hook credit. Tap to retry.</Text>
           </Pressable>
         ) : !history.length ? (
-          <View style={{ marginTop: 20, alignItems: "center", borderRadius: 22, backgroundColor: "white", padding: 24, gap: 12 }}>
-            <Ionicons name="gift-outline" size={30} color="#777" />
-            <Text className="mt-3 text-base font-bold text-black">No Hook credit yet</Text>
-            <Text className="mt-1 text-center text-sm leading-5 text-[#666]">
-              Invite a friend to Hook and you both earn Hook credit on their first order.
-            </Text>
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => router.push("/referrals" as never)}
-              style={{ marginTop: 4, paddingHorizontal: 24, paddingVertical: 13, borderRadius: 26, backgroundColor: "#FFC809" }}
-            >
-              <Text style={{ color: "#111", fontFamily: "NunitoSans-Bold", fontSize: 15 }}>Refer a friend</Text>
-            </Pressable>
+          <View style={{ marginTop: 20, borderRadius: 22, backgroundColor: "white" }}>
+            <EmptyState
+              art="credit"
+              title="No Hook credit yet"
+              body="Invite a friend to Hook and you both earn Hook credit on their first order."
+              action={{ label: "Refer a friend", onPress: () => router.push("/referrals" as never) }}
+            />
           </View>
         ) : (
           <View className="mt-7">

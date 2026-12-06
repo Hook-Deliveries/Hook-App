@@ -8,6 +8,7 @@ import { RemoteImage } from "@/components/shared/RemoteImage";
 import { useLockedPrice, type PublicCatalogProduct, type PublicCategory, type PublicMarket } from "@/lib/mobile-api";
 import { displayPrice } from "@/lib/locked-prices";
 import { primaryImageUrl } from "@/lib/product-media";
+import { EmptyState } from "@/components/shared/EmptyState";
 
 type Props = {
   visible: boolean;
@@ -183,9 +184,7 @@ export function HomeSearchOverlay({ visible, query, loading, markets, products, 
 
             {!loading && !hasResults ? (
               <View className="items-center px-6 pb-2 pt-8">
-                <View className="h-14 w-14 items-center justify-center rounded-full bg-[#FFF4C7]"><Ionicons name="search-outline" size={26} color="#111" /></View>
-                <Text className="mt-4 text-center text-[15px] font-black text-black">No results for &quot;{term}&quot;</Text>
-                <Text className="mt-1.5 text-center text-[13px] leading-5 text-black/50">Check the spelling, try a shorter word, or browse a category instead.</Text>
+                <EmptyState compact art="noResults" title={`No results for "${term}"`} body="Check the spelling, try a shorter word, or browse a category instead." />
                 {popularCategories.length ? <View className="mt-3 self-stretch">{categoryGrid(popularCategories)}</View> : <View className="h-4" />}
               </View>
             ) : null}
